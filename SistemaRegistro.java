@@ -1,8 +1,12 @@
 import java.util.ArrayList;
-
+/**
+ * Clase encargada de gestionar el registro, almacenamiento y búsqueda
+ * de los estudiantes dentro del sistema mediante un arreglo dinámico.
+ * * @author Lenin Gualoto
+ * @author Pablo Cevallos
+ * @version 1.0
+ */
 public class SistemaRegistro {
-
-    // AQUI SE GUARDAN LOS USUARIOS
 
     private ArrayList<Estudiante> lista;
 

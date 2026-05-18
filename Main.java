@@ -1,8 +1,16 @@
 import java.time.LocalTime;
 import java.util.Scanner;
 
-public class Main {
+/**
+ * Clase encargada de gestionar el registro, almacenamiento y búsqueda
+ * de los estudiantes dentro del sistema mediante un arreglo dinámico.
+ * * @author Lenin Gualoto
+ * @author Pablo Cevallos
+ * @version 1.0
+ */
 
+public class Main {
+        // Punto de entrada del programa, donde se muestra un menú para registrar
     public static void main(String[] args) {
 
         Scanner sc = new Scanner(System.in);
@@ -37,123 +45,75 @@ public class Main {
             sc.nextLine();
 
             switch(opcion) {
-
                 case 1:
 
-                    System.out.println(
-                            "\nESCANEE CODIGO:");
+                    System.out.println("Numero de Cedula:");
+                    String cedulaE = sc.nextLine();
 
-                    // EL CELULAR ESCRIBE SOLO
-                    String cedulaE =
-                            sc.nextLine();
-
-                    Estudiante usuarioE =
-                            sistema.buscar(
-                                    cedulaE);
+                    Estudiante usuarioE =sistema.buscar(cedulaE);
 
                     // SI EXISTE
 
                     if(usuarioE != null) {
 
-                        System.out.println(
-                                "\nUSUARIO ENCONTRADO");
-
+                        System.out.println( "\nUSUARIO ENCONTRADO");
                         usuarioE.mostrar();
                     }
 
                     // SI NO EXISTE
 
                     else {
-
-                        System.out.println(
-                                "\nUSUARIO NUEVO");
-
-                        System.out.print(
-                                "Nombre: ");
-
-                        String nombre =
-                                sc.nextLine();
-
-                        System.out.print(
-                                "Carrera: ");
-
-                        String carrera =
-                                sc.nextLine();
-
-                        usuarioE =
-                                new Estudiante(
-                                        nombre,
-                                        cedulaE,
-                                        carrera
-                                );
-
-                        sistema.agregar(
-                                usuarioE);
-
-                        System.out.println(
-                                "Usuario guardado");
+                        System.out.println("USUARIO NUEVO");
+                        System.out.print("Nombre: ");
+                        String nombre = sc.nextLine();
+                        System.out.print("Carrera: ");
+                        String carrera = sc.nextLine();
+                        usuarioE = new Estudiante(nombre,cedulaE,carrera);
+                        sistema.agregar(usuarioE);
+                        System.out.println("Usuario guardado");
                     }
 
-                    System.out.println(
-                            "Hora Entrada: "
-                            + LocalTime.now());
+                    System.out.println("Hora Entrada: " + LocalTime.now());
 
                     break;
 
                 case 2:
 
-                    System.out.println(
-                            "\nESCANEE CODIGO:");
-
-                    String cedulaS =
-                            sc.nextLine();
-
-                    Estudiante usuarioS =
-                            sistema.buscar(
-                                    cedulaS);
-
+                    System.out.println("Numero de Cedula:");
+                    String cedulaS = sc.nextLine();
+                    Estudiante usuarioS = sistema.buscar(cedulaS);
+                    
                     if(usuarioS != null) {
-
-                        System.out.println(
-                                "\nUSUARIO ENCONTRADO");
-
+                        System.out.println("USUARIO ENCONTRADO");
                         usuarioS.mostrar();
-
-                        System.out.println(
-                                "Hora Salida: "
-                                + LocalTime.now());
+                        System.out.println("Hora Salida: " + LocalTime.now());
                     }
 
                     else {
-
-                        System.out.println(
-                                "Usuario no existe");
+                        System.out.println("Usuario no existe");
                     }
 
                     break;
 
                 case 3:
 
-                    System.out.println(
-                            "\n=== USUARIOS ===");
-
+                    System.out.println("=== USUARIOS ===");
                     sistema.mostrarUsuarios();
 
                     break;
 
                 case 4:
 
-                    System.out.println(
-                            "Sistema cerrado");
+                    System.out.println("Sistema cerrado");
 
                     break;
 
                 default:
 
-                    System.out.println(
-                            "Opcion incorrecta");
+                    System.out.println( "Opcion incorrecta");
             }
 
         } while(opcion != 4);
+        sc.close();        
     }
 }
