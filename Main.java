@@ -22,24 +22,10 @@ public class Main {
 
         do {
 
-            System.out.println(
-                    "\n===== ESPE =====");
-
-            System.out.println(
-                    "1. Registrar Entrada");
-
-            System.out.println(
-                    "2. Registrar Salida");
-
-            System.out.println(
-                    "3. Mostrar Usuarios");
-
-            System.out.println(
-                    "4. Salir");
-
-            System.out.print(
-                    "Opcion: ");
-
+            System.out.println("\n===== ESPE ====="+ "\n 1. Registrar Entrada");
+            System.out.println(" 2. Registrar Salida"+"\n 3. Mostrar Usuarios");
+            System.out.println(" 4. Salir");
+            System.out.print(" Opcion: ");
             opcion = sc.nextInt();
 
             sc.nextLine();
@@ -56,7 +42,7 @@ public class Main {
 
                     if(usuarioE != null) {
 
-                        System.out.println( "\nUSUARIO ENCONTRADO");
+                        System.out.println( "USUARIO ENCONTRADO");
                         usuarioE.mostrar();
                     }
 
